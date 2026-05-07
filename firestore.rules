@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /admissions/{admissionId} {
+      allow create: if isValidAdmission();
+      allow read, update, delete: if false;
+    }
+
+    function isValidAdmission() {
+      return request.resource.data.keys().hasAll([
+        'fullName',
+        'email',
+        'phone',
+        'dob',
+        'gender',
+        'course',
+        'address',
+        'documents',
+        'status',
+        'createdAt'
+      ])
+      && request.resource.data.fullName is string
+      && request.resource.data.email is string
+      && request.resource.data.phone is string
+      && request.resource.data.dob is string
+      && request.resource.data.gender is string
+      && request.resource.data.course is string
+      && request.resource.data.address is string
+      && request.resource.data.documents is list
+      && request.resource.data.status == 'new';
+    }
+  }
+}

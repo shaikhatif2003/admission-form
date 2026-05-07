@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admission Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">🎓</div>
+        <div>
+          <div class="brand__title">Institute Admissions</div>
+          <div class="brand__subtitle">Apply online in minutes</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="formTitle">
+      <h1 id="formTitle" class="card__title">Admission Form</h1>
+      <p class="card__hint">Fields marked with <span class="required">*</span> are required.</p>
+
+      <form id="admissionForm" class="form" novalidate>
+        <div class="grid grid--2">
+          <div class="field">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required />
+            <div class="error" data-error-for="fullName" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <div class="error" data-error-for="email" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="field">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="e.g. +1 555 123 4567" required />
+            <div class="error" data-error-for="phone" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth <span class="required">*</span></label>
+            <input id="dob" name="dob" type="date" required />
+            <div class="error" data-error-for="dob" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="field field--radio">
+            <div class="label">Gender <span class="required">*</span></div>
+            <div class="radio-group" role="radiogroup" aria-labelledby="genderLabel">
+              <label class="radio"><input type="radio" name="gender" value="Male" required /> Male</label>
+              <label class="radio"><input type="radio" name="gender" value="Female" /> Female</label>
+              <label class="radio"><input type="radio" name="gender" value="Other" /> Other</label>
+            </div>
+            <div class="error" data-error-for="gender" aria-live="polite"></div>
+          </div>
+
+          <div class="field" style="grid-column: span 2;">
+            <label for="course">Course Selection <span class="required">*</span></label>
+            <select id="course" name="course" required>
+              <option value="" selected disabled>Select a course</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Business Administration</option>
+              <option>Electrical Engineering</option>
+              <option>Mechanical Engineering</option>
+              <option>Arts & Humanities</option>
+            </select>
+            <div class="error" data-error-for="course" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Address <span class="required">*</span></label>
+          <textarea id="address" name="address" rows="4" required placeholder="Street, City, State, Country"></textarea>
+          <div class="error" data-error-for="address" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="documents">Upload Documents <span class="required">*</span> <span class="note">(PDF/JPG/PNG, max ~5MB each)</span></label>
+          <input id="documents" name="documents" type="file" multiple accept="image/*,application/pdf" required />
+          <div class="error" data-error-for="documents" aria-live="polite"></div>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" class="btn btn--primary" type="submit">Submit</button>
+          <button class="btn" type="reset">Reset</button>
+        </div>
+
+        <div id="formStatus" class="status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Firebase (v9 modular) -->
+  <!-- IMPORTANT: Replace the config values in firebase-backend.js -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
+
