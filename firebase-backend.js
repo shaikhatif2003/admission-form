@@ -22,7 +22,7 @@ const firebaseConfig = {
   apiKey: "AIzaSyBvQVIktNHlzMp8_7yT_RKHfUTF6Gmp7p8",
   authDomain: "admission-form-32909.firebaseapp.com",
   projectId: "admission-form-32909",
-  storageBucket: "admission-form-32909.firebasestorage.app",
+  storageBucket: "https://admission-form-32909-default-rtdb.firebaseio.com/",
   messagingSenderId: "632886445141",
   appId: "1:632886445141:web:f0125aba1f49481eff80dc",
   measurementId: "G-MWXP86KH23"
